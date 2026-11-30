@@ -50,6 +50,6 @@ They are machine settings: a workspace you open cannot point them at another pro
 
 ## Status
 
-v1 in development.
+v1.0.0 released. Marketplace and Open VSX listings follow.
 
 Building, testing and regenerating the grammar are described in [AGENTS.md](AGENTS.md).
