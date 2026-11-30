@@ -50,6 +50,6 @@ They are machine settings: a workspace you open cannot point them at another pro
 
 ## Status
 
-v1.0.0 released. Marketplace and Open VSX listings follow.
+v1.0.0 released on [Open VSX](https://open-vsx.org/extension/ternary-club/terry). The Visual Studio Marketplace listing follows.
 
 Building, testing and regenerating the grammar are described in [AGENTS.md](AGENTS.md).
