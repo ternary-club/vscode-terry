@@ -85,16 +85,19 @@
       "properties": {
         "ternaryClub.terrycPath": {
           "type": "string",
+          "scope": "machine",
           "default": "terryc",
           "markdownDescription": "Path to the `terryc` executable. The default looks it up on `PATH`."
         },
         "ternaryClub.trumanPath": {
           "type": "string",
+          "scope": "machine",
           "default": "truman",
           "markdownDescription": "Path to the `truman` executable. The default looks it up on `PATH`."
         },
         "ternaryClub.taylorPath": {
           "type": "string",
+          "scope": "machine",
           "default": "taylor",
           "markdownDescription": "Path to the `taylor` executable. The default looks it up on `PATH`."
         }

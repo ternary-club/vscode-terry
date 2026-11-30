@@ -36,6 +36,8 @@ it is for anyone learning or writing ternary code with the Ternary Club tools.
 | `ternaryClub.trumanPath` | `truman` | The compiler to run for `.tru` files |
 | `ternaryClub.taylorPath` | `taylor` | The processor used by Run |
 
+They are machine settings: a workspace you open cannot point them at another program.
+
 ## Parts
 
 | Part | What it is |
