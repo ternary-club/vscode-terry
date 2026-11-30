@@ -1,0 +1,35 @@
+name: build
+
+on:
+  push:
+    branches: [v1]
+  pull_request:
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/terryc
+          ref: v1
+          path: terryc
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/truman
+          ref: v1
+          path: truman
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Grammar is current
+        run: npm run grammar -- terryc/spec/tokens.json truman/spec/tokens.json && git diff --exit-code syntaxes
+      - run: npm test
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vscode-terry
+          path: "*.vsix"

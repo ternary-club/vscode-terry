@@ -1,4 +1,7 @@
-.vscode/**
-.vscode-test/**
-.gitignore
-vsc-extension-quickstart.md
+**
+!out/extension.js
+!syntaxes/*.tmLanguage.json
+!*language-configuration.json
+!README.md
+!LICENSE
+!package.json

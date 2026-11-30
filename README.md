@@ -1,65 +1,53 @@
-# terry README
+# Ternary Club for VS Code
 
-This is the README for your extension "terry". After writing up a brief description, we recommend including the following sections.
+**TERRY and TRUMAN support for the Ternary Club toolchain, right in your editor.**
+
+[ternary.cdias.dev](https://ternary.cdias.dev)
+
+TERRY is the assembly language of the TAYLOR ternary processor, and TRUMAN is the structured language
+that compiles to it. This extension makes `.try` and `.tru` files feel native in Visual Studio Code, and
+it is for anyone learning or writing ternary code with the Ternary Club tools.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+**Editing**
+- TERRY highlighting for keywords, sizes, mnemonics, registers, labels (with `Continue` and `End`
+  set apart), numbers in decimal, ternary, balanced ternary and heptavintimal, characters, strings
+  and operators.
+- TRUMAN highlighting for keywords, types, constants, built-in functions, numbers, characters, strings
+  and operators.
+- Comment toggling, bracket matching and auto-closing for brackets and quotes, plus block indentation
+  and folding for TRUMAN.
 
-For example if there is an image subfolder under your extension project workspace:
+**Diagnostics**
+- Errors from the real assembler (`terryc`) and compiler (`truman`) appear as you type and when you save, with the exact line and column.
+- One clear message if `terryc` or `truman` can't be found, instead of an error on every keystroke.
 
-\!\[feature X\]\(images/feature-x.png\)
+**Build and run**
+- "Ternary Club: Build" assembles a `.try` file, or compiles a `.tru` file, into a `.ter` program.
+- "Ternary Club: Run" builds it and runs it on TAYLOR in the integrated terminal.
+- The same commands are available as `ternaryClub` tasks for your own `tasks.json`.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Settings
 
-## Requirements
+| Setting | Default | What it does |
+|---|---|---|
+| `ternaryClub.terrycPath` | `terryc` | The assembler to run for `.try` files |
+| `ternaryClub.trumanPath` | `truman` | The compiler to run for `.tru` files |
+| `ternaryClub.taylorPath` | `taylor` | The processor used by Run |
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+## Parts
 
-## Extension Settings
+| Part | What it is |
+|---|---|
+| `syntaxes/` | The TERRY and TRUMAN grammars, generated from TERRYC's and TRUMAN's token definitions |
+| `language-configuration.json`, `truman-language-configuration.json` | Comments, brackets, auto-closing, and TRUMAN indentation and folding |
+| `src/` | The extension: diagnostics, build and run |
+| `scripts/` | The grammar generator |
+| `test/` | Grammar and unit tests |
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## Status
 
-For example:
+v1 in development.
 
-This extension contributes the following settings:
-
-* `myExtension.enable`: enable/disable this extension
-* `myExtension.thing`: set to `blah` to do something
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
------------------------------------------------------------------------------------------------------------
-
-## Working with Markdown
-
-**Note:** You can author your README using Visual Studio Code.  Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux)
-* Toggle preview (`Shift+CMD+V` on macOS or `Shift+Ctrl+V` on Windows and Linux)
-* Press `Ctrl+Space` (Windows, Linux) or `Cmd+Space` (macOS) to see a list of Markdown snippets
-
-### For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Building, testing and regenerating the grammar are described in [AGENTS.md](AGENTS.md).

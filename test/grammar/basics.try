@@ -1,0 +1,34 @@
+# SYNTAX TEST "source.terry" "TERRY highlighting"
+
+# comment
+# <- comment.line.number-sign.terry
+
+tryte message[] = "Hi\n"
+# <----- storage.type.terry
+#     ^^^^^^^ variable.other.terry
+#                 ^^^^^^^ string.quoted.double.terry
+
+const length = 0bN10 + 0t12 * 0hK7 - 42
+# <----- storage.type.terry
+#              ^^^^^ constant.numeric.balanced.terry
+#                      ^^^^ constant.numeric.ternary.terry
+#                             ^^^ constant.numeric.heptavintimal.terry
+#                                    ^^ constant.numeric.decimal.terry
+
+Start
+# <---- entity.name.label.terry
+    3c = 'A'
+#   ^^ variable.language.register.terry
+#        ^^^ constant.character.terry
+    ADD 3a, 9b
+#   ^^^ support.function.mnemonic.terry
+#       ^^ variable.language.register.terry
+    3c += 1
+#      ^^ keyword.operator.terry
+    goto 3c <=> length ?
+#   ^^^^ keyword.control.terry
+#           ^^^ keyword.operator.terry
+        < Loop
+#         ^^^^ entity.name.label.terry
+        : End
+#         ^^^ constant.language.label.terry

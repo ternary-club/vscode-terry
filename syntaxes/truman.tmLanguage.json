@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TRUMAN",
+  "scopeName": "source.truman",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#chars"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#names"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.truman",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.truman",
+          "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+        }
+      ]
+    },
+    "chars": {
+      "patterns": [
+        {
+          "name": "constant.character.truman",
+          "match": "'(?:[^'\\\\]|\\\\.)'"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.heptavintimal.truman",
+          "match": "\\b0h[0-9A-HKMNPRTVXZa-hkmnprtvxz]+\\b"
+        },
+        {
+          "name": "constant.numeric.balanced.truman",
+          "match": "\\b0b[N01]+\\b"
+        },
+        {
+          "name": "constant.numeric.ternary.truman",
+          "match": "\\b0t[0-2]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.truman",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.truman",
+          "match": "\\b(?:const|var|func|end|return|if|then|elif|else|while|do|for|to|step|when|is|less|equal|greater|break|continue|and|or|not|xor)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.truman",
+          "match": "\\b(?:trit|tryte|word|triple)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.truman",
+          "match": "\\b(?:true|false|unknown)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.truman",
+          "match": "\\b(?:close|eof|exit|len|open|print|print_char|print_str|print_trits|read|read_char|read_int|write)\\b"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "name": "variable.other.truman",
+          "match": "\\b[a-z_][a-z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.truman",
+          "match": "<=>|=~&|=~\\||=\\*\\*|=\\/%|=\\/\\+|~&=|~\\|=|\\*\\*=|\\/%=|\\/\\+=|=&|=\\||=\\^|~&|~\\||\\*\\*|\\/%|\\/\\+|\\+\\/|\\-\\/|%\\||%\\/|%\\-|\\/\\\\|\\\\\\/|<=|>=|==|!=|\\+=|\\-=|\\*=|\\/=|%=|&=|\\|=|\\^=|\\+|\\-|\\*|\\/|%|&|\\||\\^|~|<|>|=|:"
+        }
+      ]
+    }
+  }
+}

@@ -1,93 +1,153 @@
 {
-	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-	"name": "Terry",
-	"patterns": [
-		{
-			"include": "#keywords"
-		},
-		{
-			"include": "#sizes"
-		},
-		{
-			"include": "#operators"
-		},
-		{
-			"include": "#registers"
-		},
-		{
-			"include": "#labels"
-		},
-		{
-			"include": "#ints"
-		},
-		{
-			"include": "#comments"
-		},
-		{
-			"include": "#variables"
-		}
-	],
-	"repository": {
-		"keywords": {
-			"patterns": [{
-				"name": "keyword.control.terry",
-				"match": "\\b(store|load|call|goto)\\b"
-			}]
-		},
-		"sizes": {
-			"patterns": [{
-				"name": "entity.name.type.terry",
-				"match": "\\b(tryte|word|triple|const)\\b"
-			}]
-		},
-		"operators": {
-			"patterns": [{ 
-				"name": "keyword.operator.terry",
-				"match": "~|\\+|\\-|%|\\/|\\\\|\\*|\\|&|=|>|<|\\?|:|\\^|\\|"
-				}]
-		},
-		"registers": {
-			"patterns": [{
-				"name": "constant.language.terry",
-				"match": "\\b([1-3][a-i])|(9[a-c])\\b"
-			}]
-		},
-		"labels": {
-			"patterns": [{
-				"name": "entity.name.function.terry",
-				"match": "\\b[A-Z]([A-Za-z0-9_]*)\\b"
-			}]
-		},
-		"ints": {
-			"patterns": [{
-				"name": "constant.numeric.terry.decimal",
-				"match": "\\b[0-9]+\\b"
-			},
-			{
-				"name": "constant.numeric.terry.ternary",
-				"match": "\\b0t[0-2]+\\b"
-			},
-			{
-				"name": "constant.numeric.terry.trinary",
-				"match": "\\b0b[0-1N]+\\b"
-			},
-			{
-				"name": "constant.numeric.terry.heptavintimal",
-				"match": "\\b0h[0-9A-Q]+\\b"
-			}]
-		},
-		"comments": {
-			"patterns": [{
-				"name": "comment.line.terry",
-				"match": "#.*$"
-			}]
-		},
-		"variables": {
-			"patterns": [{
-				"name": "variable.name.terry",
-				"match": "\\b[a-z_]+[a-z0-9_]*\\b"
-			}]
-		}
-	},
-	"scopeName": "source.terry"
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TERRY",
+  "scopeName": "source.terry",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#chars"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#sizes"
+    },
+    {
+      "include": "#mnemonics"
+    },
+    {
+      "include": "#registers"
+    },
+    {
+      "include": "#reserved-labels"
+    },
+    {
+      "include": "#labels"
+    },
+    {
+      "include": "#names"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.terry",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.terry",
+          "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+        }
+      ]
+    },
+    "chars": {
+      "patterns": [
+        {
+          "name": "constant.character.terry",
+          "match": "'(?:[^'\\\\]|\\\\.)'"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.heptavintimal.terry",
+          "match": "\\b0h[0-9A-HKMNPRTVXZa-hkmnprtvxz]+\\b"
+        },
+        {
+          "name": "constant.numeric.balanced.terry",
+          "match": "\\b0b[N01]+\\b"
+        },
+        {
+          "name": "constant.numeric.ternary.terry",
+          "match": "\\b0t[0-2]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.terry",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.terry",
+          "match": "\\b(?:store|load|call|goto|gosub|return|push|pop)\\b"
+        }
+      ]
+    },
+    "sizes": {
+      "patterns": [
+        {
+          "name": "storage.type.terry",
+          "match": "\\b(?:tryte|word|triple|const)\\b"
+        }
+      ]
+    },
+    "mnemonics": {
+      "patterns": [
+        {
+          "name": "support.function.mnemonic.terry",
+          "match": "\\b(?:ADC|ADD|ADDI|AND|ANY|BR3|BRT|CLD|CLU|CMP|CMPI|CONS|DEC|DIV|HALT|INC|ISF|IST|ISU|JMP|JMPN|JMPP|JMPZ|JR|JSR|LD|LDI|MAX|MIN|MOD|MOV|MUL|NAND|NEG|NMAX|NMIN|NOP|NOR|NOT|OR|POP|PUSH|RET|SBC|SHL|SHR|ST|SUB|SUM|SYS|XOR)\\b"
+        }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        {
+          "name": "variable.language.register.terry",
+          "match": "\\b(?:[123][a-i]|9[a-c])\\b"
+        }
+      ]
+    },
+    "reserved-labels": {
+      "patterns": [
+        {
+          "name": "constant.language.label.terry",
+          "match": "\\b(?:Continue|End)\\b"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.label.terry",
+          "match": "\\b[A-Z][A-Za-z0-9]*\\b"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "name": "variable.other.terry",
+          "match": "\\b[a-z_][a-z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.terry",
+          "match": "<=>|=~&|=~\\||=\\*\\*|=\\/%|=\\/\\+|~&=|~\\|=|\\*\\*=|\\/%=|\\/\\+=|=&|=\\||=\\^|~&|~\\||\\*\\*|\\/%|\\/\\+|\\+\\/|\\-\\/|%\\||%\\/|%\\-|\\/\\\\|\\\\\\/|<=|>=|==|!=|\\+=|\\-=|\\*=|\\/=|%=|&=|\\|=|\\^=|\\+|\\-|\\*|\\/|%|&|\\||\\^|~|<|>|=|:|\\?|@"
+        }
+      ]
+    }
+  }
 }

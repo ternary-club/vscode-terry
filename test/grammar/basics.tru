@@ -1,0 +1,38 @@
+# SYNTAX TEST "source.truman" "TRUMAN highlighting"
+
+# comment
+# <- comment.line.number-sign.truman
+
+const limit = 0h1F + 0t12 - 0bN10 * 7
+# <---- keyword.control.truman
+#             ^^^^ constant.numeric.heptavintimal.truman
+#                    ^^^^ constant.numeric.ternary.truman
+#                           ^^^^^ constant.numeric.balanced.truman
+#                                   ^ constant.numeric.decimal.truman
+
+var name: tryte[16] = "TRUMAN"
+# <-- keyword.control.truman
+#         ^^^^^ storage.type.truman
+#                     ^^^^^^^^ string.quoted.double.truman
+
+func main()
+# <--- keyword.control.truman
+    for i = 1 to limit step 2 do
+#   ^^^ keyword.control.truman
+#                      ^^^^ keyword.control.truman
+        print(i <=> 'A')
+#       ^^^^^ support.function.builtin.truman
+#               ^^^ keyword.operator.truman
+#                   ^^^ constant.character.truman
+    end
+    when i is less
+#   ^^^^ keyword.control.truman
+        print_str("a")
+#       ^^^^^^^^^ support.function.builtin.truman
+    end
+    if true and not unknown then exit(0) end
+#      ^^^^ constant.language.truman
+#           ^^^ keyword.control.truman
+#                   ^^^^^^^ constant.language.truman
+#                                ^^^^ support.function.builtin.truman
+end

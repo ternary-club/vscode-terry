@@ -1,25 +1,181 @@
 {
-    "name": "terry",
-    "displayName": "Terry",
-    "description": "Terry language support for Visual Studio Code",
-    "version": "0.0.1",
-    "engines": {
-        "vscode": "^1.58.0"
-    },
-    "categories": [
-        "Programming Languages"
+  "name": "terry",
+  "displayName": "Ternary Club",
+  "description": "TERRY and TRUMAN language support for Visual Studio Code: highlighting, diagnostics from terryc and truman, and build and run commands.",
+  "version": "1.0.0-dev",
+  "publisher": "ternary-club",
+  "license": "MIT",
+  "homepage": "https://ternary.cdias.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ternary-club/vscode-terry.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "terry",
+        "aliases": [
+          "TERRY",
+          "Terry"
+        ],
+        "extensions": [
+          ".try"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "truman",
+        "aliases": [
+          "TRUMAN",
+          "Truman"
+        ],
+        "extensions": [
+          ".tru"
+        ],
+        "configuration": "./truman-language-configuration.json"
+      }
     ],
-    "contributes": {
-        "languages": [{
-            "id": "terry",
-            "aliases": ["Terry", "terry"],
-            "extensions": [".try"],
-            "configuration": "./language-configuration.json"
-        }],
-        "grammars": [{
-            "language": "terry",
-            "scopeName": "source.terry",
-            "path": "./syntaxes/terry.tmLanguage.json"
-        }]
-    }
+    "grammars": [
+      {
+        "language": "terry",
+        "scopeName": "source.terry",
+        "path": "./syntaxes/terry.tmLanguage.json"
+      },
+      {
+        "language": "truman",
+        "scopeName": "source.truman",
+        "path": "./syntaxes/truman.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ternaryClub.build",
+        "title": "Build",
+        "category": "Ternary Club",
+        "when": "editorLangId == terry || editorLangId == truman"
+      },
+      {
+        "command": "ternaryClub.run",
+        "title": "Run",
+        "category": "Ternary Club",
+        "when": "editorLangId == terry || editorLangId == truman"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "ternaryClub.build",
+          "when": "editorLangId == terry || editorLangId == truman"
+        },
+        {
+          "command": "ternaryClub.run",
+          "when": "editorLangId == terry || editorLangId == truman"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ternary Club",
+      "properties": {
+        "ternaryClub.terrycPath": {
+          "type": "string",
+          "default": "terryc",
+          "markdownDescription": "Path to the `terryc` executable. The default looks it up on `PATH`."
+        },
+        "ternaryClub.trumanPath": {
+          "type": "string",
+          "default": "truman",
+          "markdownDescription": "Path to the `truman` executable. The default looks it up on `PATH`."
+        },
+        "ternaryClub.taylorPath": {
+          "type": "string",
+          "default": "taylor",
+          "markdownDescription": "Path to the `taylor` executable. The default looks it up on `PATH`."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "ternaryClub",
+        "required": [
+          "command",
+          "file"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "build",
+              "run"
+            ],
+            "description": "build compiles the file with terryc or truman, run executes the assembled program with taylor."
+          },
+          "file": {
+            "type": "string",
+            "description": "The TERRY or TRUMAN source file, for example ${file}."
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "terryc",
+        "owner": "terryc",
+        "fileLocation": [
+          "autodetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+): (error): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      },
+      {
+        "name": "truman",
+        "owner": "truman",
+        "fileLocation": [
+          "autodetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+): (error): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.js --minify",
+    "typecheck": "tsc --noEmit",
+    "grammar": "tsx scripts/generate-grammar.ts",
+    "grammar:check": "tsx scripts/generate-grammar.ts --check",
+    "test:unit": "tsx --test test/*.test.ts",
+    "test:grammar": "vscode-tmgrammar-test -g syntaxes/terry.tmLanguage.json \"test/grammar/*.try\" && vscode-tmgrammar-test -g syntaxes/truman.tmLanguage.json \"test/grammar/*.tru\"",
+    "test": "npm run typecheck && npm run test:unit && npm run test:grammar",
+    "package": "npm run build && vsce package",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
 }
