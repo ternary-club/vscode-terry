@@ -33,13 +33,17 @@ npm run grammar:check              # fails when a syntaxes/*.tmLanguage.json is 
 ```
 
 Commit the regenerated `syntaxes/terry.tmLanguage.json` and `syntaxes/truman.tmLanguage.json`. CI checks
-out `ternary-club/terryc` and `ternary-club/truman` at `v1` and fails when a committed grammar differs from
+out `ternary-club/terryc` and `ternary-club/truman` at `v1.0.0` and fails when a committed grammar differs from
 what its token file produces.
 
-## Branching
+## Branching and releases
 
-All v1 work lives on the `v1` branch. Nothing merges into `main` until every Ternary Club repository's
-v1 work is done. Releases and publishing happen only after that joint merge.
+`main` is the released line. Changes land through a branch and a pull request, and CI runs on pull
+requests and on `main`. A release is a `vX.Y.Z` tag on `main`. Sibling Ternary Club repositories are
+consumed at their release tags (currently `v1.0.0`).
+Pushing a tag packages the extension with the tag's version, attaches the `.vsix` to a GitHub release
+and, when the `VSCE_PAT` and `OVSX_PAT` secrets are set, publishes it to the Visual Studio Marketplace and
+Open VSX.
 
 ## Repository rules
 
