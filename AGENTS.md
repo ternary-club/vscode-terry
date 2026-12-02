@@ -42,8 +42,9 @@ what its token file produces.
 requests and on `main`. A release is a `vX.Y.Z` tag on `main`. Sibling Ternary Club repositories are
 consumed at their release tags (currently `v1.0.0`).
 Pushing a tag packages the extension with the tag's version, attaches the `.vsix` to a GitHub release
-and, when the `VSCE_PAT` and `OVSX_PAT` secrets are set, publishes it to the Visual Studio Marketplace and
-Open VSX.
+and publishes it to the Visual Studio Marketplace through trusted publishing (GitHub OIDC; the `ternary-club`
+publisher's policy names this repository and `build.yml`, so renaming either breaks publishing) and, when the
+`OVSX_PAT` secret is set, to Open VSX.
 
 ## Repository rules
 
